@@ -1,4 +1,4 @@
-#if DEBUG
+#if DEBUG || NOOPPLUS
 import Foundation
 import WhoopStore
 
@@ -8,7 +8,7 @@ import WhoopStore
 // This is the Apple twin of `android/.../data/DemoSeeder.kt` (same RNG seed, same physiology, same
 // 120-day window) and exists so we can render iOS + macOS for verification and marketing screenshots.
 //
-// Gating: the whole file is `#if DEBUG`, so it is stripped from every Release build (the shipped
+// Gating: the whole file is `#if DEBUG || NOOPPLUS`, so it is stripped from every upstream Release build (the shipped
 // app). At runtime it only seeds when launched with `--demo-seed` AND the store has no daily rows,
 // so it runs at most once and never clobbers real data. Everything here is SYNTHETIC and
 // DETERMINISTIC (fixed seed) — nothing is real biometric data. Values are physiologically plausible
@@ -29,7 +29,7 @@ enum AppleDemoSeeder {
 
     /// True when the process was launched asking for the demo seed (Xcode scheme arg or `simctl
     /// launch … --demo-seed`).
-    static var requested: Bool { CommandLine.arguments.contains("--demo-seed") }
+    static var requested: Bool { CommandLine.arguments.contains("--demo-seed") || NoopPlusDemo.isActive }
 
     /// Seed only if requested AND the store is empty. Safe to call on every launch.
     static func seedIfRequested(into store: WhoopStore) async {

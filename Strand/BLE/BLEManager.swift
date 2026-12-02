@@ -1652,6 +1652,8 @@ public final class BLEManager: NSObject, ObservableObject {
     }
 
     private func connectCore(model: WhoopModel) {
+        // NOOP+ demo mode runs on a synthetic store with nothing paired: never connect a strap.
+        guard !NoopPlusDemo.isActive else { log("connect skipped: NOOP+ demo mode"); return }
         intentionalDisconnect = false
         // Connection test mode: stamp when this connect attempt began so didConnect can report the connect
         // latency. A plain Date() assignment, no behaviour change; only read behind the .connection gate.
@@ -2153,6 +2155,7 @@ public final class BLEManager: NSObject, ObservableObject {
     /// The wizard MUST call `stopWhoopScan()` before any normal connect resumes — this mode owns the
     /// central while active. No-op-to-the-connect-path: it never touches `peripheral`/bond state.
     public func scanForWhoops() {
+        guard !NoopPlusDemo.isActive else { log("Add-a-WHOOP scan skipped: NOOP+ demo mode"); return }
         guard central.state == .poweredOn else {
             log("Add-a-WHOOP scan: Bluetooth not powered on (state=\(central.state.rawValue))")
             return

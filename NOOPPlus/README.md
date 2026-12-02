@@ -21,6 +21,18 @@ Everything NOOP+-specific lives in this folder and is applied at build time, so 
 - `.github/workflows/noop-plus-ios.yml` — runs both on every push to the `noop-plus` branch (or by hand)
   and publishes `NOOP-plus-v<version>.ipa` to the `noop-plus-latest` prerelease.
 
+## Demo mode
+
+NOOP+ opens in **demo mode** by default: 120 days of synthetic data, nothing paired, every screen
+filled. It runs on its own store (`OpenWhoopDemo/`), never connects a strap and never reads from or
+writes to Apple Health. Switch it off in Settings → NOOP+ Demo mode; after a restart NOOP+ uses its
+real store, which demo mode never touched.
+
+Code: `Strand/System/NoopPlusDemo.swift` (the switch, read once per launch) plus small gates in
+`StorePaths`, `AppleDemoSeeder`, `AppModel`, `StrandiOSApp`, `BLEManager`, `HealthKitBridge` and the
+Settings card `Strand/Screens/NoopPlusDemoCard.swift`. All of it is compiled only with the `NOOPPLUS`
+condition, which only the NOOP+ workflow sets, so upstream builds are unchanged.
+
 ## Installing
 
 Download the `.ipa` from the `noop-plus-latest` release and install it with Sideloadly (on VM 108),

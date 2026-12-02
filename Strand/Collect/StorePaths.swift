@@ -6,7 +6,8 @@ enum StorePaths {
         let appSupport = try fm.url(for: .applicationSupportDirectory, in: .userDomainMask,
                                     appropriateFor: nil, create: true)
         let containerAppSupport = macOSProductionContainerAppSupport(defaultingTo: appSupport)
-        let base = containerAppSupport.appendingPathComponent("OpenWhoop", isDirectory: true)
+        // NOOP+ demo mode keeps its synthetic store in its own folder (see NoopPlusDemo).
+        let base = containerAppSupport.appendingPathComponent(NoopPlusDemo.storeFolderName, isDirectory: true)
         try fm.createDirectory(at: base, withIntermediateDirectories: true)
         let dbURL = base.appendingPathComponent("whoop.sqlite")
 

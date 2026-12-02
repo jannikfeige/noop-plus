@@ -477,6 +477,8 @@ final class HealthKitBridge: ObservableObject {
     /// upserts keyed by day).
     @discardableResult
     func sync(days: Int = 30) async -> Bool {
+        // NOOP+ demo mode: keep Apple Health out of the synthetic store, in both directions.
+        guard !NoopPlusDemo.isActive else { return true }
         guard auth == .authorized else { return false }
         guard !syncing else {
             // A full sync includes write-back. If new strap data is landing concurrently, guarantee one
@@ -833,6 +835,8 @@ final class HealthKitBridge: ObservableObject {
     ///
     /// Throws on save failure so the caller can decide whether to advance `lastSync`.
     private func writeBack(whoopStore: WhoopStore, days: Int = 14) async throws {
+        // NOOP+ demo mode: synthetic data must never reach Apple Health.
+        guard !NoopPlusDemo.isActive else { return }
         guard auth == .authorized else { return }
         let now = Date()
         guard let fromDate = Calendar.current.date(byAdding: .day, value: -days, to: now) else { return }

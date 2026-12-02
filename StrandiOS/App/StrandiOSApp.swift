@@ -542,9 +542,9 @@ private struct iOSRootView: View {
     /// FULL shell with the tab bar renders populated for verification + screenshots. No-op in Release.
     private var demoBypass: Bool {
         #if DEBUG
-        return CommandLine.arguments.contains("--demo-seed")
+        return CommandLine.arguments.contains("--demo-seed") || NoopPlusDemo.isActive
         #else
-        return false
+        return NoopPlusDemo.isActive
         #endif
     }
 

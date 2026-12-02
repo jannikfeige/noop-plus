@@ -458,8 +458,8 @@ final class AppModel: ObservableObject {
         // main thread free for SwiftUI during the deep-history pass right after an import / first launch.
         Task(priority: .utility) { [weak self] in
             guard let self else { return }
-            #if DEBUG
-            // DEBUG-only: when launched with `--demo-seed`, populate a deterministic synthetic
+            #if DEBUG || NOOPPLUS
+            // DEBUG-only (and NOOP+ demo mode): when launched with `--demo-seed`, populate a deterministic synthetic
             // dataset so an empty simulator/dev build can walk every screen (verification + marketing
             // screenshots). No-op in Release (whole seeder is #if DEBUG) and once data already exists.
             if AppleDemoSeeder.requested, let store = await self.repo.storeHandle() {
