@@ -1,3 +1,10 @@
+> [!NOTE]
+> **This is NOOP+**, a private, non-commercial variant of [NOOP](https://github.com/NoopApp/noop) for
+> iOS. It installs beside the official app (bundle id `de.feige.noop`), opens in a demo mode with
+> synthetic data, and is built by `.github/workflows/noop-plus-ios.yml` into the `noop-plus-latest`
+> release. Everything NOOP+-specific is described in [`NOOPPlus/README.md`](NOOPPlus/README.md);
+> the rest of this README is upstream NOOP's and is kept unchanged so upstream merges stay clean.
+
 <p align="center">
   <img src="docs/assets/logo-v3.png" alt="NOOP" width="72">
 </p>
