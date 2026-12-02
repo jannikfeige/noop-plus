@@ -20,13 +20,21 @@ concurrency:
 
 jobs:
   ios:
-    # iOS 26 Liquid Glass (glassEffect) needs the iOS 26 SDK → Xcode 26 → macos-26 (same as upstream).
-    runs-on: macos-26
+    # iOS 26 Liquid Glass (glassEffect) needs the iOS 26 SDK → Xcode 26. Upstream uses macos-26, but on
+    # this fork those jobs repeatedly got no runner ("not acquired … after multiple attempts"), so build
+    # on macos-15, whose image also ships Xcode 26.x, and select the newest one below.
+    runs-on: macos-15
     timeout-minutes: 45
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v5
+      - name: Select newest Xcode 26
+        run: |
+          XC=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          test -n "$XC" || { echo "no Xcode 26 on this runner"; ls -d /Applications/Xcode*.app; exit 1; }
+          sudo xcode-select -s "$XC"
+          xcodebuild -version
       - name: Apply NOOP+ identity
         run: bash NOOPPlus/apply.sh
       - name: Install XcodeGen
